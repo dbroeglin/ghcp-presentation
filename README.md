@@ -1,6 +1,8 @@
 # GitHub Copilot & Agentic DevOps — Training Slides
 
-[![GitHub Pages](https://github.com/OWNER/REPO/actions/workflows/deploy.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/deploy.yml)
+[![GitHub Pages](https://github.com/dbroeglin/ghcp-presentation/actions/workflows/deploy.yml/badge.svg)](https://github.com/dbroeglin/ghcp-presentation/actions/workflows/deploy.yml)
+
+🔗 **Live slides**: https://dbroeglin.github.io/ghcp-presentation/
 
 A comprehensive training presentation built with [Slidev](https://sli.dev), styled with GitHub's official dark palette and Mona Sans typeface.
 
