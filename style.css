@@ -1,0 +1,720 @@
+/**
+ * GitHub-Branded Dark Theme for Slidev
+ * Based on GitHub's official brand palette:
+ *   https://brand.github.com/foundations/color
+ *
+ * Colors:
+ *   Canvas default:  #0d1117
+ *   Canvas subtle:   #161b22
+ *   Border:          #30363d
+ *   FG default:      #c9d1d9
+ *   FG muted:        #8b949e
+ *   Accent (blue):   #58a6ff
+ *   Success (green): #3fb950
+ *   Copilot (purple):#a371f7
+ */
+
+/* ────────────────────────────────────────────
+   Fonts: Mona Sans (GitHub brand typeface)
+   ──────────────────────────────────────────── */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("https://github.com/github/mona-sans/raw/main/fonts/webfonts/Mona-Sans.woff2")
+    format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ────────────────────────────────────────────
+   CSS Custom Properties (GitHub palette)
+   ──────────────────────────────────────────── */
+:root {
+  --gh-canvas: #0d1117;
+  --gh-canvas-subtle: #161b22;
+  --gh-canvas-inset: #010409;
+  --gh-border: #30363d;
+  --gh-fg: #c9d1d9;
+  --gh-fg-muted: #8b949e;
+  --gh-blue: #58a6ff;
+  --gh-green: #3fb950;
+  --gh-green-subtle: rgba(63, 185, 80, 0.15);
+  --gh-purple: #a371f7;
+  --gh-purple-subtle: rgba(163, 113, 247, 0.15);
+  --gh-red: #f85149;
+  --gh-yellow: #e3b341;
+
+  /* Copilot brand */
+  --copilot-primary: #8534f3;
+  --copilot-light: #b870ff;
+  --copilot-glow: rgba(133, 52, 243, 0.25);
+}
+
+/* ────────────────────────────────────────────
+   Base Slide
+   ──────────────────────────────────────────── */
+.slidev-layout {
+  background-color: var(--gh-canvas) !important;
+  color: var(--gh-fg) !important;
+  font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Progress bar */
+.slidev-progress-bar {
+  background: linear-gradient(90deg, var(--gh-green), var(--copilot-light)) !important;
+}
+
+/* ────────────────────────────────────────────
+   Typography
+   ──────────────────────────────────────────── */
+h1 {
+  font-size: 2.25rem !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #ffffff 0%, var(--gh-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2 !important;
+}
+
+h2 {
+  color: var(--gh-fg) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--gh-border);
+  padding-bottom: 0.3em;
+}
+
+h3 {
+  color: var(--gh-blue) !important;
+  font-weight: 600 !important;
+}
+
+a {
+  color: var(--gh-blue) !important;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong {
+  color: #ffffff;
+}
+
+/* ────────────────────────────────────────────
+   Code Blocks
+   ──────────────────────────────────────────── */
+.slidev-code,
+.shiki,
+pre {
+  background-color: var(--gh-canvas-subtle) !important;
+  border: 1px solid var(--gh-border) !important;
+  border-radius: 8px !important;
+  font-size: 0.78rem !important;
+}
+
+/* Inline code */
+:not(pre) > code {
+  background-color: rgba(110, 118, 129, 0.25) !important;
+  color: var(--copilot-light) !important;
+  padding: 0.15em 0.45em !important;
+  border-radius: 5px !important;
+  font-size: 0.85em !important;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace !important;
+}
+
+/* ────────────────────────────────────────────
+   Cover Slide
+   ──────────────────────────────────────────── */
+.slidev-layout.cover {
+  background: radial-gradient(
+      ellipse at 70% 50%,
+      rgba(133, 52, 243, 0.12) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 30% 80%,
+      rgba(63, 185, 80, 0.08) 0%,
+      transparent 50%
+    ),
+    var(--gh-canvas) !important;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 10;
+}
+
+.cover-subtitle {
+  font-size: 1.2rem !important;
+  color: var(--gh-fg-muted) !important;
+  margin-top: 0.5rem !important;
+  font-weight: 400 !important;
+}
+
+.cover-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cover-decoration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Subtle dot-grid overlay on cover */
+.slidev-layout.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    var(--gh-fg-muted) 1px,
+    transparent 1px
+  );
+  background-size: 30px 30px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* ────────────────────────────────────────────
+   Section Slides
+   ──────────────────────────────────────────── */
+.slidev-layout.section {
+  background: linear-gradient(
+    135deg,
+    var(--gh-canvas) 0%,
+    var(--gh-canvas-subtle) 100%
+  ) !important;
+  border-left: 4px solid var(--gh-green) !important;
+}
+
+.slidev-layout.section h1 {
+  font-size: 3rem !important;
+}
+
+.section-number {
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--gh-border);
+  line-height: 1;
+  margin-bottom: -0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-subtitle {
+  color: var(--gh-fg-muted) !important;
+  font-size: 1.1rem !important;
+  margin-top: 0.5rem !important;
+}
+
+/* ────────────────────────────────────────────
+   Badges
+   ──────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-green {
+  background-color: rgba(63, 185, 80, 0.15);
+  color: var(--gh-green);
+  border: 1px solid rgba(63, 185, 80, 0.4);
+}
+
+.badge-purple {
+  background-color: rgba(163, 113, 247, 0.15);
+  color: var(--copilot-light);
+  border: 1px solid rgba(163, 113, 247, 0.4);
+}
+
+.badge-blue {
+  background-color: rgba(88, 166, 255, 0.15);
+  color: var(--gh-blue);
+  border: 1px solid rgba(88, 166, 255, 0.4);
+}
+
+/* ────────────────────────────────────────────
+   Info / Copilot Cards
+   ──────────────────────────────────────────── */
+.info-card {
+  background-color: rgba(88, 166, 255, 0.08);
+  border: 1px solid rgba(88, 166, 255, 0.3);
+  border-left: 3px solid var(--gh-blue);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--gh-fg-muted);
+}
+
+.info-card.large {
+  font-size: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.info-card blockquote,
+.info-card > blockquote {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--gh-fg);
+  font-style: italic;
+}
+
+.copilot-card {
+  background: linear-gradient(
+    135deg,
+    rgba(133, 52, 243, 0.08),
+    rgba(184, 112, 255, 0.04)
+  );
+  border: 1px solid rgba(163, 113, 247, 0.3);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+/* ────────────────────────────────────────────
+   Feature Grids
+   ──────────────────────────────────────────── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.feature-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.feature-card {
+  background-color: var(--gh-canvas-subtle);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 0.85rem 0.85rem;
+  transition: border-color 0.2s;
+}
+
+.feature-card:hover {
+  border-color: var(--gh-green);
+}
+
+.feature-card .feature-icon {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.feature-card strong {
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.feature-card p {
+  font-size: 0.75rem;
+  color: var(--gh-fg-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.feature-card-wide {
+  background-color: var(--gh-canvas-subtle);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.feature-card-wide .feature-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.feature-card-wide p {
+  font-size: 0.78rem;
+  color: var(--gh-fg-muted);
+  margin: 0.2rem 0 0;
+  line-height: 1.4;
+}
+
+/* ────────────────────────────────────────────
+   Two-column grid
+   ──────────────────────────────────────────── */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* ────────────────────────────────────────────
+   Stats
+   ──────────────────────────────────────────── */
+.stat-card {
+  background-color: var(--gh-canvas-subtle);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+}
+
+.stat-number.green {
+  color: var(--gh-green);
+}
+
+.stat-number.purple {
+  color: var(--copilot-light);
+}
+
+.stat-number.blue {
+  color: var(--gh-blue);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--gh-fg-muted);
+  line-height: 1.4;
+}
+
+/* ────────────────────────────────────────────
+   Timeline
+   ──────────────────────────────────────────── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 3.5rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--gh-border),
+    var(--copilot-primary)
+  );
+}
+
+.timeline-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.timeline-marker {
+  flex-shrink: 0;
+  width: 3.5rem;
+  text-align: right;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.1rem;
+}
+
+.timeline-marker-gray { color: var(--gh-fg-muted); }
+.timeline-marker-blue { color: var(--gh-blue); }
+.timeline-marker-green { color: var(--gh-green); }
+.timeline-marker-purple { color: var(--copilot-light); }
+
+.timeline-content {
+  background-color: var(--gh-canvas-subtle);
+  border: 1px solid var(--gh-border);
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+/* ────────────────────────────────────────────
+   Terminal Block
+   ──────────────────────────────────────────── */
+.terminal-block {
+  background-color: var(--gh-canvas-inset);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 1rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  position: relative;
+}
+
+.terminal-block::before {
+  content: "● ● ●";
+  display: block;
+  color: var(--gh-border);
+  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+}
+
+/* ────────────────────────────────────────────
+   Diagram Container
+   ──────────────────────────────────────────── */
+.diagram-container pre,
+.diagram-container code {
+  background-color: var(--gh-canvas-inset) !important;
+  border-color: var(--gh-border) !important;
+  color: var(--gh-green) !important;
+  font-size: 0.72rem !important;
+  line-height: 1.6 !important;
+}
+
+/* ────────────────────────────────────────────
+   Context Tips Table
+   ──────────────────────────────────────────── */
+.context-tips table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.context-tips th {
+  background-color: var(--gh-canvas-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border: 1px solid var(--gh-border);
+  font-weight: 700;
+}
+
+.context-tips td {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--gh-border);
+}
+
+.context-tips tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* ────────────────────────────────────────────
+   Best Practices Grid
+   ──────────────────────────────────────────── */
+.best-practices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.practice-item {
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.practice-item strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.83rem;
+}
+
+.practice-item p {
+  color: var(--gh-fg-muted);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.practice-green {
+  background-color: rgba(63, 185, 80, 0.08);
+  border: 1px solid rgba(63, 185, 80, 0.25);
+}
+
+.practice-red {
+  background-color: rgba(248, 81, 73, 0.08);
+  border: 1px solid rgba(248, 81, 73, 0.25);
+}
+
+/* ────────────────────────────────────────────
+   Takeaway List
+   ──────────────────────────────────────────── */
+.takeaway-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.takeaway-list > * {
+  background-color: var(--gh-canvas-subtle);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  font-size: 0.88rem;
+  border-left: 3px solid var(--gh-green);
+}
+
+/* ────────────────────────────────────────────
+   Resources Grid
+   ──────────────────────────────────────────── */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.resource-card {
+  background-color: var(--gh-canvas-subtle);
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
+  padding: 0.85rem;
+}
+
+.resource-card strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--gh-fg);
+}
+
+.resource-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-card li {
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+  color: var(--gh-fg-muted);
+}
+
+.resource-card a {
+  color: var(--gh-blue) !important;
+  font-size: 0.75rem;
+}
+
+/* ────────────────────────────────────────────
+   End Slide
+   ──────────────────────────────────────────── */
+.end-slide {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.end-subtitle {
+  color: var(--gh-fg-muted) !important;
+  font-size: 1.1rem !important;
+}
+
+.end-badges {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.end-ascii {
+  font-size: 0.55rem !important;
+  color: var(--gh-green) !important;
+  background: transparent !important;
+  border: none !important;
+  opacity: 0.6;
+  line-height: 1.2 !important;
+  font-family: "SFMono-Regular", monospace !important;
+}
+
+/* ────────────────────────────────────────────
+   Slidev built-in overrides
+   ──────────────────────────────────────────── */
+
+/* Slide numbers */
+.slidev-layout .slidev-page-number {
+  color: var(--gh-fg-muted) !important;
+}
+
+/* Blockquote */
+blockquote {
+  border-left: 3px solid var(--copilot-primary) !important;
+  background-color: var(--gh-canvas-subtle) !important;
+  color: var(--gh-fg-muted) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0 8px 8px 0;
+}
+
+/* List bullets */
+ul li::marker {
+  color: var(--gh-green);
+}
+
+ol li::marker {
+  color: var(--gh-blue);
+  font-weight: 700;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+}
+
+th {
+  background-color: var(--gh-canvas-subtle);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border: 1px solid var(--gh-border);
+  font-weight: 700;
+  color: var(--gh-fg);
+}
+
+td {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--gh-border);
+  color: var(--gh-fg-muted);
+}
+
+tr:nth-child(even) td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* hr */
+hr {
+  border-color: var(--gh-border) !important;
+}
+
+/* mt utilities */
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+
+/* Slide padding */
+.slidev-layout.default,
+.slidev-layout.two-cols {
+  padding: 1.5rem 2rem !important;
+}

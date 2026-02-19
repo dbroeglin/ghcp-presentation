@@ -1,0 +1,17 @@
+{
+  "name": "ghcp-agentic-devops-slides",
+  "version": "1.0.0",
+  "description": "GitHub Copilot & Agentic DevOps — Training Presentation",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --format pdf --output slides.pdf"
+  },
+  "dependencies": {
+    "@slidev/cli": "^52.12.0",
+    "@slidev/theme-default": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
